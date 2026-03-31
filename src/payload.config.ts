@@ -19,6 +19,7 @@ import { Events } from './collections/Events'
 import { TeamMembers } from './collections/TeamMembers'
 import { Teams } from './collections/Teams'
 import { Projects } from './collections/Projects'
+import { Gallery } from './collections/Gallery'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -78,6 +79,7 @@ export default buildConfig({
     TeamMembers,
     Teams,
     Projects,
+    Gallery,
   ],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],

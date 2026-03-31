@@ -28,8 +28,9 @@ export const Projects: CollectionConfig = {
     },
     {
       name: 'media',
-      type: 'relationship',
+      type: 'upload',
       relationTo: 'media',
+      hasMany: true,
     },
     {
       name: 'team',

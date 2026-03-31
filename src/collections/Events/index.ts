@@ -8,6 +8,9 @@ export const Events: CollectionConfig = {
     delete: authenticated,
     read: anyone,
   },
+  admin: {
+    useAsTitle: 'title',
+  },
   slug: 'events',
   fields: [
     {
