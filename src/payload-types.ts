@@ -77,6 +77,7 @@ export interface Config {
     'team-members': TeamMember;
     teams: Team;
     projects: Project;
+    gallery: Gallery;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -104,6 +105,7 @@ export interface Config {
     'team-members': TeamMembersSelect<false> | TeamMembersSelect<true>;
     teams: TeamsSelect<false> | TeamsSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    gallery: GallerySelect<false> | GallerySelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -851,12 +853,23 @@ export interface Team {
 export interface Project {
   id: number;
   title: string;
-  decription: string;
+  description: string;
   startdate: string;
   ongoing?: boolean | null;
   completiondate?: string | null;
   media?: (number | Media)[] | null;
   team?: (number | null) | TeamMember;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery".
+ */
+export interface Gallery {
+  id: number;
+  event?: (number | null) | Event;
+  media?: (number | Media)[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1089,6 +1102,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'projects';
         value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'gallery';
+        value: number | Gallery;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -1510,12 +1527,22 @@ export interface TeamsSelect<T extends boolean = true> {
  */
 export interface ProjectsSelect<T extends boolean = true> {
   title?: T;
-  decription?: T;
+  description?: T;
   startdate?: T;
   ongoing?: T;
   completiondate?: T;
   media?: T;
   team?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "gallery_select".
+ */
+export interface GallerySelect<T extends boolean = true> {
+  event?: T;
+  media?: T;
   updatedAt?: T;
   createdAt?: T;
 }

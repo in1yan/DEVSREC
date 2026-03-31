@@ -9,7 +9,7 @@ export const Projects: CollectionConfig = {
       required: true,
     },
     {
-      name: 'decription',
+      name: 'description',
       type: 'text',
       required: true,
     },
@@ -25,6 +25,18 @@ export const Projects: CollectionConfig = {
     {
       name: 'completiondate',
       type: 'date',
+      validate: (value, { data }) => {
+        if (!value || !data.startdate) return true
+
+        const completion = new Date(value)
+        const start = new Date(data.startdate)
+
+        if (completion < start) {
+          return 'Completion date must be after start date'
+        }
+
+        return true
+      },
     },
     {
       name: 'media',
