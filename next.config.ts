@@ -30,6 +30,13 @@ const nextConfig: NextConfig = {
       }),
     ],
   },
+  sassOptions: {
+    includePaths: [
+      path.join(dirname, 'node_modules/@payloadcms/ui/dist/scss'),
+      path.join(dirname, 'node_modules'),
+    ],
+    silenceDeprecations: ['legacy-js-api'],
+  },
   webpack: (webpackConfig) => {
     webpackConfig.resolve.extensionAlias = {
       '.cjs': ['.cts', '.cjs'],
