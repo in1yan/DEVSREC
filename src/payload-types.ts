@@ -858,7 +858,7 @@ export interface Project {
   ongoing?: boolean | null;
   completiondate?: string | null;
   media?: (number | Media)[] | null;
-  team?: (number | null) | TeamMember;
+  team?: (number | TeamMember)[] | null;
   updatedAt: string;
   createdAt: string;
 }

@@ -48,6 +48,7 @@ export const Projects: CollectionConfig = {
       name: 'team',
       type: 'relationship',
       relationTo: 'team-members',
+      hasMany: true,
     },
   ],
 }
