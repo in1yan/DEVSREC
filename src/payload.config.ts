@@ -17,6 +17,7 @@ import { defaultLexical } from '@/fields/defaultLexical'
 import { getServerSideURL } from './utilities/getURL'
 import { Events } from './collections/Events'
 import { TeamMembers } from './collections/TeamMembers'
+import { Teams } from './collections/Teams'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -65,7 +66,7 @@ export default buildConfig({
       connectionString: process.env.DATABASE_URL || '',
     },
   }),
-  collections: [Pages, Posts, Media, Categories, Users, Announcements, Events, TeamMembers],
+  collections: [Pages, Posts, Media, Categories, Users, Announcements, Events, TeamMembers, Teams],
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
   plugins,
